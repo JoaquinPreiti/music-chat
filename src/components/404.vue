@@ -1,0 +1,156 @@
+<template>
+    <section class="E404">
+        <div class="error-container">
+            <div class="error-code">
+                <p>4</p>
+                <p>0</p>
+                <p>4</p>
+            </div>
+            <div class="error-tittle">Página no encontrada</div>
+            <div class="error-description">Parece que no pudimos encontrar la página. Puede que se haya eliminado.</div>
+            <div class="action-buttons">
+                <router-link to="/" class="action">Ir al inicio</router-link>
+                <router-link to="/login" class="action">Ir al login</router-link>
+            </div>
+        </div>
+    </section>
+</template>
+
+<script>
+export default {
+  name: '404'
+};
+</script>
+
+<style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+.E404 {
+    height: 64vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.E404 p,
+.E404 div {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+}
+
+.error-container {
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 10px;
+}
+
+.error-code {
+    width: 100%;
+    margin: 0 auto;
+    font-size: 6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.E404 p:first-of-type {
+    animation: fall 1s linear;
+    transform: rotateZ(-20deg);
+}
+
+.E404 p:last-of-type {
+    animation: fall 1.8s linear;
+    transform: rotateZ(8deg);
+}
+
+.E404 p:nth-of-type(2) {
+    color: rgb(157 23 77);
+    animation: bounce 1.2s 1.8s linear forwards;
+    opacity: 0;
+}
+
+.error-tittle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    pad: 0 3%;
+}
+
+.error-description {
+    font-size: 0.9rem;
+    text-align: justify;
+    line-height: 1.6;
+    padding: 0 10%;
+    color: #959695;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.action {
+    text-decoration: none;
+    font: inherit;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background-color: rgb(157 23 77);
+    color: #fff;
+    transition: opacity 0.3s ease;
+}
+
+.action:hover {
+    color: #fff;
+    opacity: 0.8;
+}
+
+@media screen and (min-width: 48rem) {
+    .error-description {
+        padding: 0;
+    }
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-80vh);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    40%,
+    75%,
+    95% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    15% {
+        transform: translateY(-25px);
+    }
+
+    65% {
+        transform: translateY(-15px);
+    }
+
+    85% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: rotateZ('45deg');
+        opacity: 1;
+    }
+}
+</style>
